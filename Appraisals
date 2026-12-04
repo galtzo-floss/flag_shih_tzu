@@ -210,3 +210,10 @@ appraise "kja-ar-7-0-r2" do
   eval_gemfile "modular/truffleruby_support.gemfile"
   eval_gemfile "modular/x_std_libs/r2/libs.gemfile"
 end
+
+appraise "perf" do
+  # Performance regression guards, for .github/workflows/perf.yml
+  # (Duel requires Ruby 3.4 or later)
+  eval_gemfile "modular/duel.gemfile"
+  eval_gemfile "modular/x_std_libs.gemfile"
+end
