@@ -27,10 +27,10 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 59 project files since the last release:
+- [kc] kettle-jem/template: updated 60 project files since the last release:
   - code and tests (2)
   - configuration (1)
-  - dependencies (21)
+  - dependencies (22)
   - documentation (3)
   - other (7)
   - workflows (25)

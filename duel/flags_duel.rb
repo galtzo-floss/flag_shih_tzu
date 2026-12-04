@@ -32,8 +32,8 @@ setup do
       6 => :tractor_beam,
       7 => :hyperdrive,
       8 => :transporter,
-      column: "flags",
-      check_for_column: false
+      :column => "flags",
+      :check_for_column => false
 
     def initialize(flags = 0)
       @attrs = {"flags" => flags}

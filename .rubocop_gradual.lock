@@ -1,0 +1,7 @@
+{
+  "duel/flags_duel.rb:527034735": [
+    [9, 41, 34, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 3689456113],
+    [10, 52, 37, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 3261049567],
+    [22, 7, 11, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 1381499603]
+  ]
+}
