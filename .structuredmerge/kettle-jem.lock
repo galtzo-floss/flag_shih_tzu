@@ -43,6 +43,7 @@ template_state:
     - CONTRIBUTING.md
     - FUNDING.md
     - Gemfile
+    - LICENSE.md
     - README.md
     - RUBOCOP.md
     - Rakefile
