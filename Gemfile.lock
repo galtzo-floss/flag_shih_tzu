@@ -179,9 +179,9 @@ GEM
       ast-merge (= 8.0.0)
       tree_haver (= 8.0.0)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-changelog (1.0.26)
+    kettle-changelog (1.0.27)
       ast-crispr-markdown-markly (>= 7.1.1, < 9)
-      kettle-dev (~> 3.1, >= 3.1.41)
+      kettle-dev (~> 3.1, >= 3.1.42)
       version_gem (~> 1.1, >= 1.1.17)
     kettle-deps-floor (0.1.6)
       kettle-changelog (~> 1.0, >= 1.0.26)
@@ -189,12 +189,12 @@ GEM
       kettle-ndjson (~> 0.1, >= 0.1.27)
       prism (>= 1.3)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-dev (3.1.41)
+    kettle-dev (3.1.42)
       emoji_regex (>= 15.0)
-      kettle-gha-pins (~> 0.3, >= 0.3.23)
+      kettle-gha-pins (~> 0.3, >= 0.3.24)
       kettle-ndjson (~> 0.1, >= 0.1.27)
       kettle-rb (~> 0.1, >= 0.1.24)
-      kettle-test (~> 2.0, >= 2.0.32)
+      kettle-test (~> 2.0, >= 2.0.33)
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
       version_gem (~> 1.1, >= 1.1.17)
@@ -784,9 +784,9 @@ CHECKSUMS
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
   json-merge (8.0.0) sha256=01afc2a7819f585b2a1b2ef5cc02aa65b6f43e2af56b7233274da49467d68ab7
-  kettle-changelog (1.0.26) sha256=f34158aa0c961ddd848dca5ce7992f2abd92fbfd0ff47016774eb116a8b9e624
+  kettle-changelog (1.0.27) sha256=883f1861b990ba15c79144d08e9ba28cbf50cc325e6bee59e34456ab762f63e7
   kettle-deps-floor (0.1.6) sha256=534e95b6103fdf6ed4791295c0e198b7575828cdedfb7ce420609b12d0629216
-  kettle-dev (3.1.41) sha256=7a9bc2622ce8c5cb84980cdc2541f0b62e7aa76f492eca2ba6d15b06c58fa4e4
+  kettle-dev (3.1.42) sha256=52a49c9b5f9d47b6b776e210b8b7a4a5d8b646ce52834f197975c6553fe0cc1a
   kettle-drift (1.0.23) sha256=22c4a05cfa3b01ce305d7f0bd3df99340df44a083872f813ab9eda485022f253
   kettle-family (1.3.66) sha256=b1dec84fa14f52b7116a3fb827eca524a50ea3a3277539d9c0e1d2736282bc97
   kettle-gha-pins (0.3.24) sha256=0589c2509a859950c30e2f79dfa3f83483793efe8424969322a113fa8f9058ad
