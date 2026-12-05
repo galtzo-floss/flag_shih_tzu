@@ -1,13 +1,4 @@
 {
-  "- [kc] kettle-jem/prepare: updated 8 project files:\n- dependencies (8)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        71,
-        127
-      ]
-    }
-  ],
   "- modular/activerecord_support.gemfile\n- modular/combustion.gemfile": [
     {
       "file": ".structuredmerge/kettle-jem.yml",

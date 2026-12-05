@@ -62,6 +62,7 @@ mise exec -C /path/to/project -- env K_JEM_TEMPLATING=true kettle-jem template -
 
 ## Conventions & Pitfalls
 
+- **Loading (`autoload` vs `version.rb`):** use `autoload` for internal classes and modules in the gem entrypoint (and nested namespaces); do not mix `require_relative` with `autoload` for library code. The **only** exception is `kettle-jem`'s `require_relative "<gem>/version"` (and dedicated `version_gem.rb`, when present), which is template-managed and must stay as generated.
 - **Freeze blocks:** wrap custom code in templated files with `# kettle-jem:freeze` / `# kettle-jem:unfreeze` to preserve it across template runs.
 - **Forward compatibility:** all constructors and public API methods accepting keyword arguments **MUST** end with `**options`.
 - **Testing:** `spec_helper` is loaded by `.rspec` — never add `require "spec_helper"` to spec files. Use `kettle-test` helpers (`stub_env`, `hide_env`, `block_is_expected`, `silent_stream`, `timecop`), `Dir.mktmpdir` for filesystem tests, and dependency tags (e.g. `:prism_merge`) for optional dependencies.
