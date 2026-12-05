@@ -25,8 +25,8 @@ end
 
 if kettle_remote
   # Template/plugin checks for released installs.
-  gem "kettle-drift", "~> 1.0", ">= 1.0.22", require: false
-  gem "kettle-sponsors", "~> 2.0", ">= 2.0.2", require: false
+  gem "kettle-drift", "~> 1.0", ">= 1.0.23", require: false
+  gem "kettle-sponsors", "~> 2.0", ">= 2.0.3", require: false
 end
 
 # Set STRUCTUREDMERGE_DEV=/path/to/structuredmerge/ruby/gems for local development with path-based dependencies.

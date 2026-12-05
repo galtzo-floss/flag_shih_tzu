@@ -62,7 +62,7 @@ mise exec -C /path/to/project -- env K_JEM_TEMPLATING=true kettle-jem template -
 
 ## Conventions & Pitfalls
 
-- **Loading (`autoload` vs `version.rb`):** use `autoload` for internal classes and modules in the gem entrypoint (and nested namespaces); do not mix `require_relative` with `autoload` for library code. The **only** exception is `kettle-jem`'s `require_relative "<gem>/version"` (and dedicated `version_gem.rb`, when present), which is template-managed and must stay as generated.
+- **Loading (`autoload` vs `require` / `version.rb`):** for gems with `required_ruby_version >= 3.2` (and single-threaded CLIs), prefer `autoload` with `$LOAD_PATH`-relative strings (not `__dir__`) for internal classes and modules; never mix `require_relative` with `autoload` for library code (CRuby Bug #15599). For multi-threaded library gems supporting Ruby `< 3.2` (especially `< 2.0`, where `autoload` was not thread-safe) or TruffleRuby (`truffleruby#2431`), use eager `require_relative` (`require` on Ruby `< 1.9.2`) instead of `autoload`. In all cases, keep `kettle-jem`'s template-managed `version.rb` / `version_gem.rb` loading (`require_relative "<gem>/version"`) as generated.
 - **Freeze blocks:** wrap custom code in templated files with `# kettle-jem:freeze` / `# kettle-jem:unfreeze` to preserve it across template runs.
 - **Forward compatibility:** all constructors and public API methods accepting keyword arguments **MUST** end with `**options`.
 - **Testing:** `spec_helper` is loaded by `.rspec` — never add `require "spec_helper"` to spec files. Use `kettle-test` helpers (`stub_env`, `hide_env`, `block_is_expected`, `silent_stream`, `timecop`), `Dir.mktmpdir` for filesystem tests, and dependency tags (e.g. `:prism_merge`) for optional dependencies.

@@ -50,6 +50,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
   convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
 
+- kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
+  guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
+
 ### Deprecated
 
 ### Removed
