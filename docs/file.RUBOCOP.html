@@ -91,6 +91,8 @@ RuboCop rules are meticulously configured by the <code>rubocop-lts</code> family
 
 <p>The <code>.rubocop_gradual.lock</code> file is a work list, not a permanent baseline. Every entry represents a style issue that should be resolved by either fixing the code or making an intentional exception explicit.</p>
 
+<p>Kettle Jem deletes this work list before its post-template <code>rubocop_gradual:autocorrect</code> step. Templating can update generated code and dependencies, including the <code>rubocop-lts</code> suite, which can add, remove, or rename cops. Rebuilding the work list against the resulting project prevents stale cop names and locations from masking the current style state.</p>
+
 <p>This allows the team to:</p>
 
 <ol>
