@@ -139,8 +139,6 @@ mise exec -C /path/to/project -- env K_JEM_TEMPLATING=true kettle-jem template -
 
 <ul>
   <li>
-<strong>Loading (<code>autoload</code> vs <code>require</code> / <code>version.rb</code>):</strong> for gems with <code>required_ruby_version &gt;= 3.2</code> (and single-threaded CLIs), prefer <code>autoload</code> with <code>$LOAD_PATH</code>-relative strings (not <code>__dir__</code>) for internal classes and modules; never mix <code>require_relative</code> with <code>autoload</code> for library code (CRuby Bug #15599). For multi-threaded library gems supporting Ruby <code>&lt; 3.2</code> (especially <code>&lt; 2.0</code>, where <code>autoload</code> was not thread-safe) or TruffleRuby (<code>truffleruby#2431</code>), use eager <code>require_relative</code> (<code>require</code> on Ruby <code>&lt; 1.9.2</code>) instead of <code>autoload</code>. In all cases, keep <code>kettle-jem</code>’s template-managed <code>version.rb</code> / <code>version_gem.rb</code> loading (<code>require_relative "&lt;gem&gt;/version"</code>) as generated.</li>
-  <li>
 <strong>Freeze blocks:</strong> wrap custom code in templated files with <code># kettle-jem:freeze</code> / <code># kettle-jem:unfreeze</code> to preserve it across template runs.</li>
   <li>
 <strong>Forward compatibility:</strong> all constructors and public API methods accepting keyword arguments <strong>MUST</strong> end with <code>**options</code>.</li>
