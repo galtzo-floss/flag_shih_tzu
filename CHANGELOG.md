@@ -22,7 +22,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 20 project files since the last release:
+- [kc] kettle-jem/template: updated 21 project files since the last release:
+  - documentation (1)
   - workflows (20)
 
 ### Deprecated
