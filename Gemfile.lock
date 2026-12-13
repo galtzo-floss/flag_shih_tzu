@@ -266,7 +266,9 @@ GEM
       simplecov-rcov (~> 0.3, >= 0.3.7)
       simplecov_lcov_formatter (~> 0.9, >= 0.9.0)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-sponsors (1.0.0)
+    kettle-sponsors (2.0.5)
+      ast-crispr (>= 7.1.22, < 9)
+      ast-crispr-markdown-markly (>= 7.1.22, < 9)
       version_gem (~> 1.1, >= 1.1.17)
     kettle-test (2.0.35)
       appraisal2 (~> 3.0, >= 3.0.6)
@@ -606,16 +608,14 @@ GEM
       structuredmerge-core (~> 0.5)
       tree_sitter_language_pack (>= 1.17.0, < 3)
       version_gem (~> 1.1, >= 1.1.17)
-    tree_sitter_language_pack (1.29.0)
+    tree_sitter_language_pack (2.2.0)
       rb_sys (>= 0.9.130, < 0.10)
       sorbet-runtime (~> 0.6)
-    tree_sitter_language_pack (1.29.0-aarch64-linux)
+    tree_sitter_language_pack (2.2.0-aarch64-linux)
       sorbet-runtime (~> 0.6)
-    tree_sitter_language_pack (1.29.0-arm64-darwin)
+    tree_sitter_language_pack (2.2.0-arm64-darwin)
       sorbet-runtime (~> 0.6)
-    tree_sitter_language_pack (1.29.0-x86_64-darwin)
-      sorbet-runtime (~> 0.6)
-    tree_sitter_language_pack (1.29.0-x86_64-linux)
+    tree_sitter_language_pack (2.2.0-x86_64-linux)
       sorbet-runtime (~> 0.6)
     tsort (0.2.0)
     tty-cursor (0.7.1)
@@ -650,6 +650,9 @@ GEM
       rdoc (>= 6.11, < 8)
       version_gem (~> 1.1, >= 1.1.17)
       yard (~> 0.9, >= 0.9.37)
+    yard-galtzo (0.1.1)
+      version_gem (~> 1.1, >= 1.1.17)
+      yard (>= 0.9.34, < 1.0)
     yard-junk (0.1.0)
       benchmark
       ostruct
@@ -674,6 +677,7 @@ PLATFORMS
   arm-linux-gnu
   arm-linux-musl
   arm64-darwin
+  arm64-darwin-25
   ruby
   x86-linux-gnu
   x86-linux-musl
@@ -687,36 +691,36 @@ DEPENDENCIES
   activerecord-jdbcsqlite3-adapter (>= 1.3)
   addressable (>= 2.10.0, < 3)
   anonymous_loader (~> 0.1, >= 0.1.5)
-  appraisal2 (~> 3.2, >= 3.2.8)
-  appraisal2-rubocop (~> 1.0, >= 1.0.6)
+  appraisal2 (~> 3.2, >= 3.2.9)
+  appraisal2-rubocop (~> 1.0, >= 1.0.8)
   benchmark (~> 0.5, >= 0.5.0)
   bigdecimal (>= 1)
   bundler-audit (~> 0.9.3)
   cgi (~> 0.5)
-  debug (>= 1.11.1)
+  debug (>= 1.11.2)
   duel (~> 0.3, >= 0.3.2)
   erb (~> 6.0, >= 6.0.7)
   flag_shih_tzu!
-  gem_bench (~> 2.0, >= 2.0.6)
-  gitmoji-regex (~> 2.0, >= 2.0.17)
+  gem_bench (~> 2.0, >= 2.0.8)
+  gitmoji-regex (~> 2.0, >= 2.0.19)
   irb (~> 1.17)
-  kettle-changelog (~> 1.0, >= 1.0.26)
-  kettle-dev (~> 3.1, >= 3.1.43)
-  kettle-drift (~> 1.0, >= 1.0.22)
-  kettle-family (~> 1.3, >= 1.3.64)
-  kettle-jem (~> 8.0, >= 8.0.0)
-  kettle-soup-cover (~> 3.0, >= 3.0.19)
-  kettle-sponsors (~> 1.0, >= 1.0.0)
-  kettle-test (~> 2.0, >= 2.0.33)
+  kettle-changelog (~> 1.0, >= 1.0.29)
+  kettle-dev (~> 3.1, >= 3.1.48)
+  kettle-drift (~> 1.0, >= 1.0.25)
+  kettle-family (~> 1.3, >= 1.3.79)
+  kettle-jem (~> 8.0, >= 8.0.4)
+  kettle-soup-cover (~> 3.0, >= 3.0.22)
+  kettle-sponsors (~> 2.0, >= 2.0.5)
+  kettle-test (~> 2.0, >= 2.0.35)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
   mutex_m (~> 0.2)
   nomono (~> 1.1, >= 1.1.25)
   ostruct (~> 0.6, >= 0.6.1)
   rake (~> 13.0)
-  rbs (>= 4.2.0)
+  rbs (>= 4.3.0)
   reek (~> 6.6, >= 6.6.0)
-  require_bench (~> 1.0, >= 1.0.5)
+  require_bench (~> 1.0, >= 1.0.6)
   rubocop-gradual (~> 0.4, >= 0.4.0)
   rubocop-lts (~> 12.3, >= 12.3.3)
   rubocop-lts-rspec (~> 1.0, >= 1.0.8)
@@ -728,18 +732,19 @@ DEPENDENCIES
   sqlite3 (>= 2.1)
   stackprof (~> 0.2, >= 0.2.28)
   standard (~> 1.57, >= 1.57.0)
-  stone_checksums (~> 1.0, >= 1.0.11)
+  stone_checksums (~> 1.0, >= 1.0.13)
   stringio (>= 3.2.0)
-  tree_sitter_language_pack (~> 1.16, >= 1.16.2)
-  turbo_tests2 (~> 4.0, >= 4.0.3)
+  tree_sitter_language_pack (>= 1.16.2, < 3)
+  turbo_tests2 (~> 4.0, >= 4.0.4)
   webrick (~> 1.9)
-  yaml-converter (~> 0.2, >= 0.2.8)
-  yard (~> 0.9, >= 0.9.46)
-  yard-fence (~> 0.9, >= 0.9.12)
+  yaml-converter (~> 0.2, >= 0.2.10)
+  yard (~> 0.9, >= 0.9.47)
+  yard-fence (~> 0.9, >= 0.9.13)
+  yard-galtzo (~> 0.1, >= 0.1.1)
   yard-junk (~> 0.1, >= 0.1.0)
   yard-lint (~> 1.15, >= 1.15.0)
   yard-relative_markdown_links (~> 0.6)
-  yard-timekeeper (~> 0.2, >= 0.2.11)
+  yard-timekeeper (~> 0.2, >= 0.2.13)
   yard-yaml (~> 0.2, >= 0.2.6)
 
 CHECKSUMS
@@ -814,7 +819,7 @@ CHECKSUMS
   kettle-ndjson (0.1.30) sha256=b8506bb953f78241e94024c2d9bf0619825bafcee0df9327e3ec2a00f8cc13ec
   kettle-rb (0.1.27) sha256=ece769d60820b417d6ad1b6c502cfdd076030ca6eca1d4a80c5b51a60c74d745
   kettle-soup-cover (3.0.22) sha256=7d61a85948de27c6abacbfcb3249da5d7df85d0651119555361dcdf6ee5a0887
-  kettle-sponsors (1.0.0) sha256=a7af0077a1846e14cd0281ebda3d4ac1716823d09ec085a1e47438407b261991
+  kettle-sponsors (2.0.5) sha256=068fbaa9c4543d3a23ebe6bc135d43c6d4e260539ceda692eb5fd75fffb14360
   kettle-test (2.0.35) sha256=a24067f8b388a7e9a2b4d21850654f8127c5549a53d2ab38ae3f1659ced0303f
   kettle-wash (0.1.20) sha256=a18cf3544df26ab1e852c18986e1c919ddc0daf081a0f6e3f08d66e4e9d8c0c0
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
@@ -947,11 +952,10 @@ CHECKSUMS
   toml-merge (8.0.3) sha256=c58b6a52499ecb3eb1dc0ec242f8b1e2135bffe470e32578d3203a4b1d507166
   toml-rb (4.2.2) sha256=b41cf36117bafab84c72017697ab49fe49a065e2bcfa6dffb704389fb7b0a60a
   tree_haver (8.0.3) sha256=229adbb067679e81105ef42654d292bb2ae0adacd49e6a3e55971df940c9e945
-  tree_sitter_language_pack (1.29.0) sha256=eea695043aab25405e0ebe713610f8500c038c314c0db50d04b18d00e0ef2027
-  tree_sitter_language_pack (1.29.0-aarch64-linux) sha256=140a8ffd8ea3538cfe203831919698304b587ab8b4754a43e6cb6afe0ca2c2fe
-  tree_sitter_language_pack (1.29.0-arm64-darwin) sha256=db7cda1aa59db68de965c74653ec1b244e90a5e54e488265612d81684eb76091
-  tree_sitter_language_pack (1.29.0-x86_64-darwin) sha256=7e7e5872c01d831a1c9619f97c590025fce590eee3997521783e465ac8a8f2f0
-  tree_sitter_language_pack (1.29.0-x86_64-linux) sha256=d80216dcb08a155b4f26729a2f82b5f7afef7203208ebe78db6f8cb818ab4232
+  tree_sitter_language_pack (2.2.0) sha256=909e67170d5cdcbd29dd5358b129e50a03dad654a2465c7030bfe94893a58963
+  tree_sitter_language_pack (2.2.0-aarch64-linux) sha256=a72d95aa324139b3c922caa13b22b31aac6e5e357a24d2a0bd5259c41f987888
+  tree_sitter_language_pack (2.2.0-arm64-darwin) sha256=3685e7f8cc774b5cfcdc6338200f9aedb6a54bf88f063a79aa61d9db6a80bfb2
+  tree_sitter_language_pack (2.2.0-x86_64-linux) sha256=8cd554222a68ba9fe7085732249e43aee0f1aa95ba6a38cbf79c47578c85fc45
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   tty-cursor (0.7.1) sha256=79534185e6a777888d88628b14b6a1fdf5154a603f285f80b1753e1908e0bf48
   tty-progressbar (0.18.3) sha256=6cbb4260e55e74a9180d502143eb6a467d2c8e51bf5f3c9509fb5cacc3d4a5f6
@@ -966,6 +970,7 @@ CHECKSUMS
   yaml-merge (8.0.3) sha256=bd9a68f82b3262e13e80332728e5f1e9c956dc49761a4d5dc2fd010d8bbfc279
   yard (0.9.47) sha256=5da92c42b3846ba34185dc70c78d3be5396d2d62f59521b59674e65a1c33af1f
   yard-fence (0.9.13) sha256=24cfeaaa5e0e2f39c2dff1b1d9c0e3f8042e88621309b730884025587be1cda1
+  yard-galtzo (0.1.1) sha256=5e71cb7f301441a66a1b3fcb52d3f15896741ca64eef6d949c3fcd60cabfd1ac
   yard-junk (0.1.0) sha256=e85fe2ec1afa47313decd333447b53458cb1ed49b510b70015fdc3041a94bcdd
   yard-lint (1.15.0) sha256=e96da1b8cd052c5af09616db7729c7e9aa651a984c63ea322f55c9e422e52480
   yard-relative_markdown_links (0.6.0) sha256=3e5ffa85cbad9bac70bee5421774b190fb25d3bdf489323a5b3534f647d1a70e
