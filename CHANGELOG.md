@@ -83,6 +83,8 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261222-001 - `.gitignore` now ignores `Gemfile.local.lock` unanchored at any depth so local-path Bundler lockfiles in standalone gems and monorepo subgems are not accidentally committed.
 - kettle-jem-template-20261223-001 - Ignore Combustion internal application test logs.
 
+- Fixed `NameError: uninitialized constant ActiveRecord` when using flag_shih_tzu without ActiveRecord loaded, as documented for outside-Rails usage (e.g. minimal bundles such as the Duel perf harness); bare ActiveRecord references in class methods are now guarded.
+
 ### Security
 
 ## [1.0.9] - 2026-12-05

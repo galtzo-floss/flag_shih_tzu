@@ -356,7 +356,7 @@ To turn off this warning set check_for_column: false in has_flags definition her
 
           # Define the named scopes if the user wants them and AR supports it
           if flag_options[colmn][:named_scopes]
-            if ActiveRecord::VERSION::MAJOR == 2 && respond_to?(:named_scope)
+            if defined?(ActiveRecord) && ActiveRecord::VERSION::MAJOR == 2 && respond_to?(:named_scope)
               class_eval(<<-EVAL, __FILE__, __LINE__ + 1)
                 named_scope :#{flag_name}, lambda {
                   { conditions: #{flag_name}_condition }
@@ -517,7 +517,7 @@ To turn off this warning set check_for_column: false in has_flags definition her
     end
 
     def chained_flags_with(column = DEFAULT_COLUMN_NAME, *args)
-      if ActiveRecord::VERSION::MAJOR >= 3
+      if !defined?(ActiveRecord) || ActiveRecord::VERSION::MAJOR >= 3
         where(chained_flags_condition(column, *args))
       else
         all(conditions: chained_flags_condition(column, *args))
@@ -620,7 +620,7 @@ To turn off this warning set check_for_column: false in has_flags definition her
     end
 
     def flag_full_column_name_for_assignment(table, column)
-      if ActiveRecord::VERSION::MAJOR <= 3 || FLAG_COLUMN_ONLY_ASSIGNMENT_ADAPTERS.include?(flag_connection_adapter_name)
+      if defined?(ActiveRecord) && ActiveRecord::VERSION::MAJOR <= 3 || FLAG_COLUMN_ONLY_ASSIGNMENT_ADAPTERS.include?(flag_connection_adapter_name)
         # If you're trying to do multi-table updates with Rails < 4, sorry - you're out of luck.
         flag_quote_column_name(column)
       else
@@ -821,11 +821,11 @@ To turn off this warning set check_for_column: false in has_flags definition her
     def named_scope_method
       # Can't use respond_to because both AR 2 and 3
       #   respond to both +scope+ and +named_scope+.
-      (ActiveRecord::VERSION::MAJOR == 2) ? :named_scope : :scope
+      (defined?(ActiveRecord) && ActiveRecord::VERSION::MAJOR == 2) ? :named_scope : :scope
     end
 
     def active_record_class?
-      ancestors.include?(ActiveRecord::Base)
+      defined?(ActiveRecord::Base) ? ancestors.include?(ActiveRecord::Base) : false
     end
   end
 
@@ -927,7 +927,7 @@ To turn off this warning set check_for_column: false in has_flags definition her
     if update_instance
       set_flag_value(flag.to_sym, flag_value)
     end
-    if ActiveRecord::VERSION::MAJOR <= 3
+    if defined?(ActiveRecord) && ActiveRecord::VERSION::MAJOR <= 3
       self.class
         .update_all(sql, self.class.primary_key => id) == 1
     else
