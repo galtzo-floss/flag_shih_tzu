@@ -11,7 +11,7 @@ PATH
   remote: .
   specs:
     flag_shih_tzu (1.0.9)
-      version_gem (~> 1.1, >= 1.1.17)
+      version_gem (~> 1.1, >= 1.1.19)
 
 GEM
   remote: https://gem.coop/
@@ -107,7 +107,6 @@ GEM
       mister_bin (~> 0.7)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
-    date (3.7.1)
     debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
@@ -361,9 +360,6 @@ GEM
       ruby-merge (= 8.0.6)
       tree_haver (= 8.0.6)
       version_gem (~> 1.1, >= 1.1.19)
-    psych (5.5.5)
-      date
-      stringio
     psych-merge (8.0.6)
       ast-merge (= 8.0.6)
       tree_haver (= 8.0.6)
@@ -385,9 +381,10 @@ GEM
       rbs (>= 3.10)
       tree_haver (= 8.0.6)
       version_gem (~> 1.1, >= 1.1.19)
-    rdoc (7.2.0)
+    rdoc (8.2.0)
       erb
-      psych (>= 4.0.0)
+      prism (>= 1.6.0)
+      rbs (>= 4.0.0)
       tsort
     reek (6.6.0)
       dry-schema (~> 1.13)
@@ -647,9 +644,9 @@ GEM
       tree_haver (= 8.0.6)
       version_gem (~> 1.1, >= 1.1.19)
     yard (0.9.47)
-    yard-fence (0.9.13)
-      rdoc (>= 6.11, < 8)
-      version_gem (~> 1.1, >= 1.1.17)
+    yard-fence (0.9.14)
+      rdoc (>= 6.11, < 9)
+      version_gem (~> 1.1, >= 1.1.19)
       yard (~> 0.9, >= 0.9.37)
     yard-galtzo (0.1.1)
       version_gem (~> 1.1, >= 1.1.17)
@@ -691,35 +688,35 @@ DEPENDENCIES
   activerecord (>= 2.3.0)
   activerecord-jdbcsqlite3-adapter (>= 1.3)
   addressable (>= 2.10.0, < 3)
-  anonymous_loader (~> 0.1, >= 0.1.5)
+  anonymous_loader (~> 0.1, >= 0.1.7)
   appraisal2 (~> 3.2, >= 3.2.9)
   appraisal2-rubocop (~> 1.0, >= 1.0.8)
   benchmark (~> 0.5, >= 0.5.0)
   bigdecimal (>= 1)
   bundler-audit (~> 0.9.3)
   cgi (~> 0.5)
-  debug (>= 1.11.2)
-  duel (~> 0.3, >= 0.3.2)
+  debug (>= 1.13.3)
+  duel (~> 0.5, >= 0.5.0)
   erb (~> 6.0, >= 6.0.7)
   flag_shih_tzu!
   gem_bench (~> 2.0, >= 2.0.8)
   gitmoji-regex (~> 2.0, >= 2.0.19)
   irb (~> 1.17)
-  kettle-changelog (~> 1.0, >= 1.0.29)
-  kettle-dev (~> 3.1, >= 3.1.49)
-  kettle-drift (~> 1.0, >= 1.0.25)
-  kettle-family (~> 1.3, >= 1.3.81)
-  kettle-jem (~> 8.0, >= 8.0.5)
-  kettle-soup-cover (~> 3.0, >= 3.0.22)
-  kettle-sponsors (~> 2.0, >= 2.0.6)
-  kettle-test (~> 2.0, >= 2.0.36)
+  kettle-changelog (~> 1.0, >= 1.0.30)
+  kettle-dev (~> 3.1, >= 3.1.50)
+  kettle-drift (~> 1.0, >= 1.0.26)
+  kettle-family (~> 1.3, >= 1.3.84)
+  kettle-jem (>= 7.1.28, < 9)
+  kettle-soup-cover (~> 3.0, >= 3.0.23)
+  kettle-sponsors (~> 2.0, >= 2.0.7)
+  kettle-test (~> 2.0, >= 2.0.37)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
   mutex_m (~> 0.2)
   nomono (~> 1.1, >= 1.1.26)
   ostruct (~> 0.6, >= 0.6.1)
   rake (~> 13.0)
-  rbs (>= 4.3.0)
+  rbs (>= 4.4.0)
   reek (~> 6.6, >= 6.6.0)
   require_bench (~> 1.0, >= 1.0.6)
   rubocop-gradual (~> 0.4, >= 0.4.0)
@@ -740,7 +737,7 @@ DEPENDENCIES
   webrick (~> 1.9)
   yaml-converter (~> 0.2, >= 0.2.10)
   yard (~> 0.9, >= 0.9.47)
-  yard-fence (~> 0.9, >= 0.9.13)
+  yard-fence (~> 0.9, >= 0.9.14)
   yard-galtzo (~> 0.1, >= 0.1.1)
   yard-junk (~> 0.1, >= 0.1.0)
   yard-lint (~> 1.15, >= 1.15.0)
@@ -781,7 +778,6 @@ CHECKSUMS
   completely (0.8.0) sha256=e493cd5d84805f47917a41f277ecbfe5f35363bed670be5a957d3acaed8c6c5e
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
-  date (3.7.1) sha256=43ee12d968755d823e88b146f226e4d82895988d213aeb3bba7b2583b5e9ded7
   debug (1.13.3) sha256=21dacdbe35bcfca030f47f3c6c1888f20524e5afbf4195911f295e6e4eb218dd
   delegate (0.7.0) sha256=058f1193d20bed3dbff99a2158564e3d397e808809fea4e9b256ad22bd9ea805
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
@@ -863,7 +859,6 @@ CHECKSUMS
   prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
   prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
   prism-merge (8.0.6) sha256=086ecb81c6732b5d3ef9fac095e62705c50c0b15d60d4319ebdd6186a83019db
-  psych (5.5.5) sha256=d5ede8f0b49d8793e0402ddff343dbe891304a98073ddecad03c4117920ae885
   psych-merge (8.0.6) sha256=5098e96481290dca7a45d47125ede6d451606d6c990a3c97a8ec9c0245766643
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
@@ -873,7 +868,7 @@ CHECKSUMS
   rb_sys (0.9.130) sha256=7d486d99c1da02635515deaf9860fc5aea90bb4ab2589b2deec7fdc7d3548615
   rbs (4.4.0) sha256=4e33e5fb6735a0a0bae8acc726c34f0cc404c47dd0895ec27c0b317f59b5463a
   rbs-merge (8.0.6) sha256=4ec91f285f3829bb4c5ee8a42f6a5664608c2399a4a753459cb9e9d11cf259e9
-  rdoc (7.2.0) sha256=8650f76cd4009c3b54955eb5d7e3a075c60a57276766ebf36f9085e8c9f23192
+  rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
   reek (6.6.0) sha256=5e55592c98adc7d4f6815d69e8783b6eab00797d3fdcbd0327c876ec3893c2fd
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
@@ -970,7 +965,7 @@ CHECKSUMS
   yaml-converter (0.2.10) sha256=4a63ff3b9be2b3552fc22d262e0401650e266493076823adb79d391f713781b0
   yaml-merge (8.0.6) sha256=6006d46eb69f468461158f78ac8c1d4bd6edc3c858bc4d95a6d837fd77ebd986
   yard (0.9.47) sha256=5da92c42b3846ba34185dc70c78d3be5396d2d62f59521b59674e65a1c33af1f
-  yard-fence (0.9.13) sha256=24cfeaaa5e0e2f39c2dff1b1d9c0e3f8042e88621309b730884025587be1cda1
+  yard-fence (0.9.14) sha256=d3ad995abb0d23131fdeadb2ff5cee092f5217b8597729c117fcce1987f17814
   yard-galtzo (0.1.1) sha256=5e71cb7f301441a66a1b3fcb52d3f15896741ca64eef6d949c3fcd60cabfd1ac
   yard-junk (0.1.0) sha256=e85fe2ec1afa47313decd333447b53458cb1ed49b510b70015fdc3041a94bcdd
   yard-lint (1.15.0) sha256=e96da1b8cd052c5af09616db7729c7e9aa651a984c63ea322f55c9e422e52480
