@@ -145,7 +145,6 @@ engines:
 # `bundle lock --add-platform`.
 platforms:
   - linux
-  - macos
 # Ruby version policy.
 ruby:
   # Lowest MRI Ruby version for generated CI workflows, Appraisals, and
